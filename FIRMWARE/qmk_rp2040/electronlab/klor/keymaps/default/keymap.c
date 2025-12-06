@@ -36,11 +36,14 @@
 // └───────────────────────────────────────────────────────────┘ 
 
 enum klor_layers {
-    /* _M_XYZ = Mac Os, _W_XYZ = Win/Linux */
-    _QWERTY,
-    _LOWER,
-    _RAISE,
-    _ADJUST,
+    _COLEMAK_DH,  // Base Colemak-DH layer
+    _NAV,         // Navigation layer
+    _MOUSE,       // Mouse control layer
+    _NUM,         // Numbers layer
+    _SYM,         // Symbols layer
+    _FUN,         // Function keys layer
+    _MEDIA,       // Media controls layer
+    _GAMING,      // Gaming layer
 };
 
 // ┌───────────────────────────────────────────────────────────┐
@@ -48,10 +51,14 @@ enum klor_layers {
 // └───────────────────────────────────────────────────────────┘
 
 enum custom_keycodes {
-    QWERTY = SAFE_RANGE,
-    LOWER,
-    RAISE,
-    ADJUST,
+    COLEMAK = SAFE_RANGE,
+    NAV,
+    MOUSE,
+    NUM,
+    SYM,
+    FUN,
+    MEDIA,
+    GAMING,
     OS_SWAP,
     MAKE_H,
 };
@@ -62,17 +69,17 @@ enum custom_keycodes {
 
 // LEFT HAND HOME ROW MODS ├───────────────────────────────────┐
 
-#define GUI_A MT(MOD_LGUI, KC_A)
-#define ALT_R MT(MOD_LALT, KC_R)
-#define CTL_S MT(MOD_LCTL, KC_S)
-#define SHT_T MT(MOD_LSFT, KC_T)
+#define HM_A MT(MOD_LALT, KC_A)
+#define HM_R MT(MOD_LGUI, KC_R)
+#define HM_S MT(MOD_LCTL, KC_S)
+#define HM_T MT(MOD_LSFT, KC_T)
 
 // RIGHT HAND HOME ROW MODS ├───────────────────────────────────┐
 
-#define SHT_N MT(MOD_RSFT, KC_N)
-#define CTL_E MT(MOD_LCTL, KC_E)
-#define ALT_I MT(MOD_LALT, KC_I)
-#define GUI_O MT(MOD_LGUI, KC_O)
+#define HM_N MT(MOD_RSFT, KC_N)
+#define HM_E MT(MOD_RCTL, KC_E)
+#define HM_I MT(MOD_RGUI, KC_I)
+#define HM_O MT(MOD_RALT, KC_O)
 
 
 // ┌───────────────────────────────────────────────────────────┐
@@ -98,191 +105,195 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
 
    ┌───────────────────────────────────────────────────────────┐
-   │ q w e r t y                                               │
+   │ c o l e m a k - d h                                       │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │    Q    │    W    │    E    │    R    │    T    │                    │    Y    │    U    │    I    │    O    │    P    │   
+             │    Q    │    W    │    F    │    P    │    B    │                    │    J    │    L    │    U    │    Y    │    '    │   
    ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │   TAB   │    A    │    S    │    D    │    F    │    G    │                    │    H    │    J    │    K    │    L    │    ;    │    '    │
+   │ SK LALT │  A/ALT  │  R/WIN  │  S/CTRL │  T/SHFT │    G    │                    │    M    │  N/SHFT │  E/CTRL │  I/WIN  │  O/ALT  │ MO(MSE) │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │   CTRL  │    Z    │    X    │    C    │    V    │    B    ││  MUTE  ││PLY/PSE ││    N    │    M    │    ,    │    .    │    /    │    \    │
+   │ SK CTRL │    Z    │    X    │    C    │    D    │    V    ││  MUTE  ││PLY/PSE ││    K    │    H    │    ,    │    .    │    /    │ MO(NAV) │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
-                                 │  LALT   │  LOWER  │  RALT   │  SPACE  ││  BSPCE  │  ENTER  │  RAISE  │    DEL  │  
+                                 │ LT6 ESC │ LT1 SPC │ LT2 TAB │         ││         │ LT4 ENT │ LT3 BSP │ LT6 DEL │  
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_QWERTY] = LAYOUT_polydactyl(
+   [_COLEMAK_DH] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-                 KC_Q,    KC_W,    KC_E,     KC_R,      KC_T,                          KC_Y,    KC_U,      KC_I,     KC_O,    KC_P,
-LSFT_T(KC_TAB),  KC_A,    KC_S,    KC_D,   LSFT_T(KC_F),KC_G,                          KC_H, RSFT_T(KC_J), KC_K,     KC_L,    KC_SCLN,  KC_QUOT,
-        KC_LCTL, KC_Z,    KC_X,    KC_C,     KC_V,      KC_B,     KC_MUTE,   KC_MPLY,  KC_N,    KC_M,      KC_COMM,  KC_DOT,  KC_SLSH,  KC_BSLS,
-                                   KC_LALT,  LOWER,     KC_RALT,  KC_SPC,    KC_BSPC,  KC_ENT,  RAISE,     KC_DEL
+                 KC_Q,    KC_W,    KC_F,     KC_P,      KC_B,                          KC_J,    KC_L,      KC_U,     KC_Y,    KC_QUOT,
+    KC_LALT,     HM_A,    HM_R,    HM_S,     HM_T,      KC_G,                          KC_M,    HM_N,      HM_E,     HM_I,    HM_O,     MO(_MOUSE),
+    KC_LCTL,     KC_Z,    KC_X,    KC_C,     KC_D,      KC_V,     KC_MUTE,   KC_MPLY,  KC_K,    KC_H,      KC_COMM,  KC_DOT,  KC_SLSH,  MO(_NAV),
+   TG(_NUM),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_BSPC), LT(_MEDIA,KC_DEL), TO(_NAV)
  ),
 
 /*
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
    
    ┌───────────────────────────────────────────────────────────┐
-   │ l o w e r                                                 │
+   │ n a v i g a t i o n                                       │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │   F1    │   F2    │   F3    │   F4    │   F5    │                    │   F6    │   F7    │   F8    │   F9    │   F10   │
+             │         │  C(C)   │  C(V)   │  ENTER  │   BSPC  │                    │  A(Z)   │  C(C)   │  C(V)   │  C(A)   │  C(A)   │
    ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │    -    │    !    │    @    │    #    │    $    │    %    │                    │    ^    │    &    │    `    │    ~    │    =    │    +    │
+   │         │ SK LALT │ SK LWIN │ SK CTRL │ SK SHFT │         │                    │  C(Z)   │  DOWN   │   UP    │  RIGHT  │  RIGHT  │  MO(2)  │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │    _    │    1    │    2    │    3    │    4    │    5    ││  MUTE  ││PLY/PASE││    6    │    7    │    8    │    9    │    0    │    *    │
+   │         │         │         │         │         │         ││  MUTE  ││PLY/PSE ││  HOME   │  LEFT   │  PGDN   │  PGUP   │   END   │         │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
-                                 │         │         │         │  LSHIFT ││  RSHIFT │         │         │         │  
+                                 │         │         │   TO 0  │         ││         │  C(V)   │  C(C)   │   DEL   │  
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_LOWER] = LAYOUT_polydactyl(
+   [_NAV] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-                KC_F1,   KC_F2,    KC_F3,    KC_F4,    KC_F5,                         KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,
-      KC_MINS,  KC_EXLM, KC_AT,    KC_HASH,  KC_DLR,   KC_PERC,                       KC_CIRC,  KC_AMPR,  KC_GRV,   KC_TILD,  KC_EQL,   KC_PLUS,
-      KC_UNDS,  KC_1,    KC_2,     KC_3,     KC_4,     KC_5,    KC_MUTE,   KC_MPLY,   KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_ASTR,
-                                   KC_TRNS,  KC_TRNS,  KC_TRNS, KC_LSFT,   KC_RSFT,   KC_TRNS,  KC_TRNS,  KC_TRNS
+              XXXXXXX,  KC_BSPC, LCTL(KC_C), LCTL(KC_V), KC_ENT,                       LALT(KC_Z), LCTL(KC_C), LCTL(KC_V), LCTL(KC_A), LCTL(KC_A),
+    XXXXXXX,  KC_LALT,  KC_LGUI,    KC_LCTL,    KC_LSFT,  XXXXXXX,                      LCTL(KC_Z), KC_DOWN,    KC_UP,      KC_RGHT,    KC_RGHT,    MO(_MOUSE),
+    XXXXXXX,  XXXXXXX,  XXXXXXX,    XXXXXXX,    XXXXXXX,  XXXXXXX,  _______,  _______,  KC_HOME,    KC_LEFT,    KC_PGDN,    KC_PGUP,    KC_END,     XXXXXXX,
+                                    XXXXXXX,    XXXXXXX,  TO(0),    XXXXXXX,  XXXXXXX,  LCTL(KC_V), LCTL(KC_C), KC_DEL
  ),
  /*
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
    
    ┌───────────────────────────────────────────────────────────┐
-   │ r a i s e                                                 │
+   │ m o u s e                                                 │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │ RGB_SPI │ RGB_HUI │         │         │    {    │                    │    }    │   LEFT  │   UP    │  RIGHT  │   HOME  │
+             │         │         │         │         │         │                    │  A(F4)  │  SCR DN │  SCR UP │  MS RT  │  MS LFT │
    ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │ RGB_BRI │ RGB_EFF │         │         │         │    [    │                    │    ]    │         │  DOWN   │         │  PSCRN  │  P UP   │
+   │         │  LALT   │  LWIN   │  RCTRL  │  LSHFT  │  SPACE  │                    │  BTN4   │  MS DN  │  MS UP  │  MS RT  │  BTN5   │         │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │ RGB_BRD │ RGB_SPD │ RGB_HUD │         │         │    (    ││  MUTE  ││PLY/PASE││    )    │         │         │         │   END   │ P DOWN  │
+   │         │         │         │         │         │         ││  MUTE  ││PLY/PSE ││         │  MS LFT │  SCR LF │  SCR RT │         │         │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
-                                 │         │  ADJUST │         │  LSHIFT ││  RSHIFT │         │         │  ADJUST │  
+                                 │         │         │   TO 0  │         ││         │  BTN2   │  BTN1   │  BTN3   │  
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_RAISE] = LAYOUT_polydactyl(
+   [_MOUSE] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-               RGB_SPI,  RGB_HUI,  HF_NEXT,  CK_UP,    KC_LCBR,                       KC_RCBR,  KC_LEFT,  KC_UP,    KC_RGHT,  KC_HOME,
-     RGB_VAI,  RGB_MOD,  RGB_M_B,  HF_TOGG,  CK_TOGG,  KC_LBRC,                       KC_RBRC,  KC_TRNS,  KC_DOWN,  KC_TRNS,  KC_PSCR,  KC_PGUP,
-     RGB_VAD,  RGB_SPD,  RGB_HUD,  HF_PREV,  CK_DOWN,  KC_LPRN,  KC_MUTE,   KC_MPLY,  KC_RPRN,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_END,   KC_PGDN,
-                                   KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_LSFT,   KC_RSFT,  KC_TRNS,  KC_TRNS,  ADJUST
+              XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,                       LALT(KC_F4), MS_WHLD,  MS_WHLU,   LCTL(KC_C),  LCTL(KC_V),
+    XXXXXXX,  KC_LALT,  KC_LGUI,  KC_RCTL,  KC_LSFT,  KC_SPC,                           MS_WHLL,  MS_DOWN,  MS_UP,  MS_RGHT,  MS_WHLR,  XXXXXXX,
+    XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  _______,   _______,  XXXXXXX,     MS_LEFT, MS_BTN4,  MS_BTN5,   XXXXXXX,  XXXXXXX,
+                                  XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX,   XXXXXXX,  MS_BTN1,     MS_BTN2,  MS_BTN3
  ),
  /*
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
    
    ┌───────────────────────────────────────────────────────────┐
-   │ a d j u s t                                               │
+   │ n u m b e r s                                             │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │ AUDIO   │ HAPTIC  │ RGB HUE │ RGB MOD │         │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │         │   F7    │   F8    │   F9    │   F14   │   
-   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤ │╰╯╰╯╰╯╰╯╰╯╰╯╰╯╰╯│ ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │  RESET  │ DEBUG   │ QWERTY  │ RGB SAT │         │         ├─╯                ╰─┤         │   F4    │   F5    │   F6    │   F12   │   F13   │
+             │    `    │    7    │    8    │    9    │    \    │                    │         │         │         │         │         │
+   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
+   │ SK CTRL │    :    │    4    │    5    │    6    │    =    │                    │         │  SHFT   │  CTRL   │  LWIN   │  LALT   │         │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │  MAKE   │ OS SWAP │         │ RGB VAL │         │         ││  MUTE  ││PLY/PSE ││         │   F1    │   F2    │   F3    │   F10   │   F11   │
+   │         │    [    │    1    │    2    │    3    │    ]    ││  MUTE  ││PLY/PSE ││         │         │         │  RALT   │         │         │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
-                                 │    ▼    │    ▼    │    ▼    │    ▼    ││    ▼    │    ▼    │    ▼    │    ▼    │  
+                                 │         │    .    │    0    │    -    ││         │         │   TO 0  │         │  
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_ADJUST] = LAYOUT_polydactyl(
+   [_NUM] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-              AU_TOGG,   HF_TOGG,  RGB_HUI,  RGB_MOD,  XXXXXXX,                       XXXXXXX,  KC_F7,    KC_F8,    KC_F9,    KC_F14,   
-    QK_BOOT,  DB_TOGG,   QWERTY,   RGB_SAI,  XXXXXXX,  XXXXXXX,                       XXXXXXX,  KC_F4,    KC_F5,    KC_F6,    KC_F12,   KC_F13,
-    MAKE_H,   OS_SWAP,   KC_TRNS,  RGB_VAI,  XXXXXXX,  XXXXXXX,  KC_MUTE,   KC_MPLY,  XXXXXXX,  KC_F1,    KC_F2,    KC_F3,    KC_F10,   KC_F11,
-                                  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______
+              KC_TILD,  KC_7,     KC_8,     KC_9,     KC_BSLS,                       XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+    KC_LCTL,  KC_COLN,  KC_4,     KC_5,     KC_6,     KC_EQL,                        XXXXXXX,  KC_LSFT,  KC_LCTL,  KC_LGUI,  KC_LALT,  XXXXXXX,
+    KC_PLUS,  KC_LBRC,  KC_1,     KC_2,     KC_3,     KC_RBRC,  _______,   _______,  XXXXXXX,  XXXXXXX,  XXXXXXX,  KC_RALT,  XXXXXXX,  XXXXXXX,
+                                  TG(_NUM),  KC_DOT,   KC_0,     KC_MINS,   XXXXXXX,  TO(0),XXXXXXX,      XXXXXXX
  ),
 
  /*
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
    
    ┌───────────────────────────────────────────────────────────┐
-   │ t e m p l a t e   p o l y d a c t y l                     │
+   │ s y m b o l s                                             │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │         │         │         │         │         │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │         │         │         │         │         │   
-   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤ │╰╯╰╯╰╯╰╯╰╯╰╯╰╯╰╯│ ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │         │         │         │         │         │         ├─╯                ╰─┤         │         │         │         │         │         │
+             │    ~    │    &    │    *    │    (    │    |    │                    │         │         │         │         │         │
+   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
+   │         │    ;    │    $    │    %    │    ^    │    +    │                    │         │  SHFT   │  CTRL   │  LALT   │  LGUI   │         │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │         │         │         │         │         │         ││        ││        ││         │         │         │         │         │         │
+   │         │    {    │    !    │    @    │    #    │    }    ││  MUTE  ││PLY/PSE ││         │         │         │  RALT   │         │         │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
-                                 │         │         │         │         ││         │         │         │         │  
-                                 └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ 
+                                 │         │    (    │    )    │    _    ││         │         │   TO 0  │         │  
+                                 └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_TEMPLATE] = LAYOUT_polydactyl(
+   [_SYM] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-              _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,  _______,  _______,  _______,
-                                  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______
- )
+              KC_GRV,  KC_AMPR,  KC_ASTR,  KC_LPRN,  KC_PIPE,                       XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+    XXXXXXX,  KC_SCLN,  KC_DLR,   KC_PERC,  KC_CIRC,  KC_PLUS,                       XXXXXXX,  KC_LSFT,  KC_LCTL,  KC_LALT,  KC_LGUI,  XXXXXXX,
+    XXXXXXX,  KC_LCBR,  KC_EXLM,  KC_AT,    KC_HASH,  KC_RCBR,  _______,   _______,  XXXXXXX,  XXXXXXX,  XXXXXXX,  KC_RALT,  XXXXXXX,  XXXXXXX,
+                                  XXXXXXX,  KC_LPRN,  KC_RPRN,  KC_UNDS,   XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX
+ ),
 
+ /*
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
    
    ┌───────────────────────────────────────────────────────────┐
-   │ t e m p l a t e   k o n r a d                             │
+   │ f u n c t i o n                                           │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │         │         │         │         │         │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │         │         │         │         │         │   
-   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤ │╰╯╰╯╰╯╰╯╰╯╰╯╰╯╰╯│ ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │         │         │         │         │         │         ├─╯                ╰─┤         │         │         │         │         │         │
+             │   F12   │   F7    │   F8    │   F9    │  PSCR   │                    │         │         │         │         │         │
+   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
+   │         │   F11   │   F4    │   F5    │   F6    │  SLCK   │                    │         │  SHFT   │  CTRL   │  LALT   │  LGUI   │         │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │         │         │         │         │         │         ││        ││        ││         │         │         │         │         │         │
-   └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┤╰────────╯╰────────╯├─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
-                                 │         │         │         │                    │         │         │         │  
-                                 └─────────┴─────────┴─────────┘                    └─────────┴─────────┴─────────┘ 
+   │         │   F10   │   F1    │   F2    │   F3    │  PAUSE  ││  MUTE  ││PLY/PSE ││         │         │         │  RALT   │         │         │
+   └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
+                                 │         │   TAB   │  SPACE  │   APP   ││         │         │   TO 0  │         │  
+                                 └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_TEMPLATE] = LAYOUT_konrad(
+   [_FUN] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-              _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,  _______,  _______,  _______,
-                                  _______,  _______,  _______,                       _______,  _______,  _______
- )
+              KC_F12,   KC_F7,    KC_F8,    KC_F9,    KC_PSCR,                       XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+    XXXXXXX,  KC_F11,   KC_F4,    KC_F5,    KC_F6,    KC_SCRL,                       XXXXXXX,  KC_LSFT,  KC_LCTL,  KC_LALT,  KC_LGUI,  XXXXXXX,
+    XXXXXXX,  KC_F10,   KC_F1,    KC_F2,    KC_F3,    KC_PAUS,  _______,   _______,  XXXXXXX,  XXXXXXX,  XXXXXXX,  KC_RALT,  XXXXXXX,  XXXXXXX,
+                                  XXXXXXX,  KC_TAB,   KC_SPC,   KC_APP,    XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX
+ ),
 
+ /*
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
    
-   ┌─────────────────────────────────────────────────┐
-   │ t e m p l a t e   y u b i t s u m e             │
-   └─────────────────────────────────────────────────┘
-   ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-   │         │         │         │         │         │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │         │         │         │         │         │   
-   ├─────────┼─────────┼─────────┼─────────┼─────────┤ │╰╯╰╯╰╯╰╯╰╯╰╯╰╯╰╯│ ├─────────┼─────────┼─────────┼─────────┼─────────┤
-   │         │         │         │         │         ├─╯                ╰─┤         │         │         │         │         │
-   ├─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┤
-   │         │         │         │         │         ││        ││        ││         │         │         │         │         │
-   └─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┘
-                       │         │         │         │         ││         │         │         │         │  
-                       └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ 
+   ┌───────────────────────────────────────────────────────────┐
+   │ l e d   m a t r i x                                       │
+   └───────────────────────────────────────────────────────────┘
+             ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
+             │LED TOGL │LED MODE+│LED MODE-│ FLAG +  │ FLAG -  │                    │  CAPS   │         │         │         │         │
+   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
+   │   ESC   │  LED ON │ LED OFF │         │         │         │                    │         │ BRIT -  │ BRIT +  │ SPEED - │ SPEED + │         │
+   ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
+   │         │   TO 1  │   TO 2  │   TO 3  │   TO 4  │         ││  MUTE  ││PLY/PSE ││         │         │         │         │         │         │
+   └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
+                                 │         │         │   TO 0  │         ││         │  SPACE  │  BSPC   │   DEL   │  
+                                 └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_TEMPLATE] = LAYOUT_yubitsume(
- //╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷
-    _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,  _______,  _______,
-                        _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______
- )
+   [_MEDIA] = LAYOUT_polydactyl(
+ //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
+              RM_TOGG,  RM_NEXT,  RM_PREV,  RM_FLGN,  RM_FLGP,                       KC_CAPS,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+    KC_ESC,   RM_ON,    RM_OFF,   XXXXXXX,  XXXXXXX,  XXXXXXX,                       XXXXXXX,  RM_VALD,  RM_VALU,  RM_SPDD,  RM_SPDU,  XXXXXXX,
+    XXXXXXX,  TO(1),    TO(2),    TO(3),    TO(4),    XXXXXXX,  _______,   _______,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+                                  XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX,   XXXXXXX,  KC_SPC,   KC_BSPC,  KC_DEL
+ ),
 
-
+ /*
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
    
-   ┌─────────────────────────────────────────────────┐
-   │ t e m p l a t e   s a e g e w e r k             │
-   └─────────────────────────────────────────────────┘
-   ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-   │         │         │         │         │         │ ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮ │         │         │         │         │         │   
-   ├─────────┼─────────┼─────────┼─────────┼─────────┤ │╰╯╰╯╰╯╰╯╰╯╰╯╰╯╰╯│ ├─────────┼─────────┼─────────┼─────────┼─────────┤
-   │         │         │         │         │         ├─╯                ╰─┤         │         │         │         │         │
-   ├─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┤
-   │         │         │         │         │         ││        ││        ││         │         │         │         │         │
-   └─────────┴─────────┼─────────┼─────────┼─────────┤╰────────╯╰────────╯├─────────┼─────────┼─────────┼─────────┴─────────┘
-                       │         │         │         │                    │         │         │         │  
-                       └─────────┴─────────┴─────────┘                    └─────────┴─────────┴─────────┘ 
+   ┌───────────────────────────────────────────────────────────┐
+   │ g a m i n g                                               │
+   └───────────────────────────────────────────────────────────┘
+             ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
+             │    2    │    Q    │    X    │    E    │    R    │                    │   ESC   │    Y    │    U    │    I    │    O    │
+   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
+   │    4    │  SHIFT  │    A    │    W    │    D    │    F    │                    │    G    │    H    │    J    │    K    │    L    │    ;    │
+   ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
+   │         │    1    │    Z    │    S    │    C    │    G    ││  MUTE  ││PLY/PSE ││    N    │    M    │    ,    │    .    │    U    │         │
+   └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
+                                 │         │  RCTRL  │  SPACE  │    V    ││         │   TAB   │    T    │    Y    │  
+                                 └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_TEMPLATE] = LAYOUT_saegewerk(
- //╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷
-    _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,                       _______,  _______,  _______,  _______,  _______,
-    _______,  _______,  _______,  _______,  _______,  _______,   _______,  _______,  _______,  _______,  _______,  _______,
-                        _______,  _______,  _______,                       _______,  _______,  _______
- )
+   [_GAMING] = LAYOUT_polydactyl(
+ //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
+              KC_2,     KC_Q,     KC_X,     KC_E,     KC_R,                          KC_ESC,   KC_Y,     KC_U,     KC_I,     KC_O,
+   KC_B ,      KC_LSFT,  KC_A,     KC_W,     KC_D,     KC_F,                          KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,
+   KC_4,   KC_1,     KC_Z,     KC_S,     KC_C,     KC_G,     _______,   _______,  KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_U,     XXXXXXX,
+                                  XXXXXXX,  KC_RCTL,  KC_SPC,   KC_V,       KC_TAB,   KC_T,    KC_Y, TO(0)
+ ),
 
- */
+
+
+ 
 };
 
 
@@ -478,26 +489,37 @@ int layerstate = 0;
 
 layer_state_t layer_state_set_kb(layer_state_t state) {
       switch (get_highest_layer(layer_state | default_layer_state)) {
-            case 0:
-                strcpy ( layer_state_str, "BASE QWERTY");
+            case _COLEMAK_DH:
+                strcpy ( layer_state_str, "COLEMAK-DH");
                 break;
-            case 1:
-                strcpy ( layer_state_str, "LOWER");
+            case _NAV:
+                strcpy ( layer_state_str, "NAVIGATION");
                 break;
-            case 2:
-                strcpy ( layer_state_str, "RAISE");
+            case _MOUSE:
+                strcpy ( layer_state_str, "MOUSE");
                 break;
-            case 3:
-                strcpy ( layer_state_str, "ADJUST");
+            case _NUM:
+                strcpy ( layer_state_str, "NUMBERS");
+                break;
+            case _SYM:
+                strcpy ( layer_state_str, "SYMBOLS");
+                break;
+            case _FUN:
+                strcpy ( layer_state_str, "FUNCTION");
+                break;
+            case _MEDIA:
+                strcpy ( layer_state_str, "LED MATRIX");
+                break;
+            case _GAMING:
+                strcpy ( layer_state_str, "GAMING");
                 break;
             default:
-                strcpy ( layer_state_str, "XXXXXX");
+                strcpy ( layer_state_str, "UNKNOWN");
         }
       if (dmacro_num < 1) {
           strcpy ( o_text, layer_state_str );
     }
-  //return state;
-    return update_tri_layer_state(state, _LOWER, _RAISE, _ADJUST);
+    return state;
 }
 
 
@@ -632,16 +654,6 @@ bool oled_task_kb(void) {
 
 
 
-uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case SHT_T:
-            return TAPPING_TERM - 150; 
-        case SHT_N:
-            return TAPPING_TERM - 150;
-        default:
-            return TAPPING_TERM;
-    }
-}
 
 
 // ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -669,7 +681,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 //              #ifdef HAPTIC_ENABLE
 //                drv2605l_pulse(52);
 //              #endif // HAPTIC_ENABLE
-            eeconfig_update_keymap(keymap_config.raw);
+            eeconfig_update_keymap(&keymap_config);
             clear_keyboard();  // ──── clear to prevent stuck keys    
             return false;
           }
@@ -678,50 +690,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // ┌───────────────────────────────────────────────────────────┐
 // │ l a y e r                                                 │
 // └───────────────────────────────────────────────────────────┘
-        case QWERTY:
+        case COLEMAK:
             if (record->event.pressed) {
-                set_single_persistent_default_layer(_QWERTY);
-//                #ifdef HAPTIC_ENABLE
-//                  drv2605l_pulse(64);
-//                #endif // HAPTIC_ENABLE
-            }
-            return false;
-        case LOWER:
-            if (record->event.pressed) {
-                layer_on(_LOWER);
-//                #ifdef HAPTIC_ENABLE
-//                  drv2605l_pulse(17);
-//                #endif // HAPTIC_ENABLE
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
-            } else {
-                layer_off(_LOWER);
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
-            }
-            return false;
-        case RAISE:
-            if (record->event.pressed) {
-                layer_on(_RAISE);
-//                #ifdef HAPTIC_ENABLE
-//                  drv2605l_pulse(17);
-//                #endif // HAPTIC_ENABLE
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
-            } else {
-                layer_off(_RAISE);
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
-            }
-            return false;
-        case ADJUST:
-            if (record->event.pressed) {
-                layer_on(_ADJUST);
-//                #ifdef HAPTIC_ENABLE
-//                  drv2605l_pulse(17);
-//                #endif // HAPTIC_ENABLE
-            } else {
-                layer_off(_ADJUST);
+                set_single_persistent_default_layer(_COLEMAK_DH);
             }
             return false;
 
-// ┌───────────────────────────────────────────────────────────┐
+// ┌──────────=:─────────────────────────────────────────────────┐
 // │ q m k                                                     │
 // └───────────────────────────────────────────────────────────┘
 
@@ -797,12 +772,17 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [0] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),           ENCODER_CCW_CW(KC_LEFT, KC_RIGHT) },
-    [1] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),           ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },
-    [2] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),           ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },
-    [3] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),           ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },
+    [_COLEMAK_DH] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(KC_LEFT, KC_RIGHT) },  // Volume / Arrow keys
+    [_NAV]        = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
+    [_MOUSE]      = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(MS_WHLU, MS_WHLD) },   // Volume / Mouse wheel
+    [_NUM]        = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
+    [_SYM]        = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
+    [_FUN]        = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
+    [_MEDIA]      = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
+    [_GAMING]     = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU),  ENCODER_CCW_CW(KC_LEFT, KC_RIGHT) },  // Volume / Arrow keys
 };
 #endif
+
 
 
 // ┌───────────────────────────────────────────────────────────┐
@@ -812,25 +792,35 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 #ifdef COMBO_ENABLE
 
 enum combos {
-  QW_ESC,
-  WE_CLOSETAB,
-  ER_LASTTAB,
-  RT_PRTSCR,
-  WR_TERMINAL,
+  COMBO_COLON,        // Z + X -> : (colon)
+  COMBO_LPAREN,       // C + D -> ( (left parenthesis)
+  COMBO_RPAREN,       // D + C -> ) (right parenthesis) 
+  COMBO_LBRACKET,     // P + B -> [ (left bracket)
+  COMBO_RBRACKET,     // J + L -> ] (right bracket)
+  COMBO_QUOTE,        // W + F -> " (double quote)
+  COMBO_TO_BASE,      // SPC + BSPC -> Back to layer 0
+  COMBO_TO_GAME,      // Outer NUM + Outer NAV -> Go to Gaming layer
 };
 
-const uint16_t PROGMEM qw_combo[] = {KC_Q, KC_W, COMBO_END};
-const uint16_t PROGMEM we_combo[] = {KC_W, KC_E, COMBO_END};
-const uint16_t PROGMEM er_combo[] = {KC_E, KC_R, COMBO_END};
-const uint16_t PROGMEM rt_combo[] = {KC_R, KC_T, COMBO_END};
-const uint16_t PROGMEM wr_combo[] = {KC_W, KC_R, COMBO_END};
+// Combo key positions (based on Colemak-DH layout)
+const uint16_t PROGMEM combo_colon[] = {KC_E, KC_I, COMBO_END};           // Z + X
+const uint16_t PROGMEM combo_lparen[] = {KC_R, KC_S, COMBO_END};          // C + D
+const uint16_t PROGMEM combo_rparen[] = {KC_S, KC_T, COMBO_END};          // D + C (reversed)
+const uint16_t PROGMEM combo_lbracket[] = {KC_W, KC_F, COMBO_END};        // P + B
+const uint16_t PROGMEM combo_rbracket[] = {KC_F, KC_B, COMBO_END};        // J + L
+const uint16_t PROGMEM combo_quote[] = {KC_U, KC_Y, COMBO_END};           // W + F
+const uint16_t PROGMEM combo_to_base[] = {36, 39, COMBO_END}; // SPC + BSPC
+const uint16_t PROGMEM combo_to_game[] = {TG(_NUM), TO(_NAV), COMBO_END}; // Outer NUM + Outer NAV
 
 combo_t key_combos[] = {
-  [QW_ESC] = COMBO(qw_combo, KC_ESC),
-  [WE_CLOSETAB] = COMBO(we_combo, LCTL(KC_F4)),
-  [ER_LASTTAB] = COMBO(er_combo, LCTL(LSFT(KC_T))),
-  [RT_PRTSCR] = COMBO(rt_combo, KC_PSCR),
-  [WR_TERMINAL] = COMBO(wr_combo, LCTL(LALT(KC_T))),
+  [COMBO_COLON]        = COMBO(combo_colon, KC_COLN),
+  [COMBO_LPAREN]       = COMBO(combo_lparen, KC_LPRN),
+  [COMBO_RPAREN]       = COMBO(combo_rparen, KC_RPRN),
+  [COMBO_LBRACKET]     = COMBO(combo_lbracket, KC_LBRC),
+  [COMBO_RBRACKET]     = COMBO(combo_rbracket, KC_RBRC),
+  [COMBO_QUOTE]        = COMBO(combo_quote, KC_DQUO),
+  [COMBO_TO_BASE]      = COMBO(combo_to_base, TO(_COLEMAK_DH)),
+  [COMBO_TO_GAME]      = COMBO(combo_to_game, TO(_GAMING)),
 };
 
 #endif // COMBO_ENABLE

@@ -21,12 +21,12 @@ see https://docs.qmk.fm/#/feature_split_keyboard?id=setting-handedness
 for more options.
 */
 
-#define EE_HANDS
-//#define MASTER_LEFT
+//#define EE_HANDS
+#define MASTER_LEFT
 // #define MASTER_RIGHT
 
 //#define TAPPING_TERM 170
-#define TAPPING_TERM 300
+#define TAPPING_TERM 225
 
 // Enable rapid switch from tap to hold, disables double tap hold auto-repeat.
 #define TAPPING_FORCE_HOLD
@@ -42,13 +42,16 @@ for more options.
 //#define NO_ACTION_TAPPING
 //#define NO_MUSIC_MODE
 
-#define COMBO_COUNT 3
+#define COMBO_COUNT 8  // Total number of combos (all work on all layers)
 //#define VIAL_COMBO_ENTRIES 3
 // RGB matrix support
 #ifdef RGB_MATRIX_ENABLE
 // RGB Matrix Animation modes. Explicitly enabled
 // For full list of effects, see:
 // https://docs.qmk.fm/#/feature_rgb_matrix?id=rgb-matrix-effect
+
+// Default brightness (0-255, default is 255)
+#    define RGB_MATRIX_DEFAULT_VAL 128
 
 #    define ENABLE_RGB_MATRIX_ALPHAS_MODS
 #    define ENABLE_RGB_MATRIX_SOLID_COLOR
