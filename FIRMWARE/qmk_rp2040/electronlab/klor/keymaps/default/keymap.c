@@ -36,9 +36,10 @@
 // └───────────────────────────────────────────────────────────┘ 
 
 enum klor_layers {
-    _COLEMAK_DH,  // Base Colemak-DH layer
+    _QWERTY,      // Base QWERTY layer
     _GALLIUM,     // Gallium layer
     _NIGHT,       // Night layer
+    _BUNYA,       // Bunya layer
     _NAV,         // Navigation layer
     _MOUSE,       // Mouse control layer
     _NUM,         // Numbers layer
@@ -53,9 +54,10 @@ enum klor_layers {
 // └───────────────────────────────────────────────────────────┘
 
 enum custom_keycodes {
-    COLEMAK = SAFE_RANGE,
+    QWERTY = SAFE_RANGE,
     GALLIUM,
     NIGHT,
+    BUNYA,
     NAV,
     MOUSE,
     NUM,
@@ -72,19 +74,19 @@ enum custom_keycodes {
 // │ d e f i n e   m a c r o n a m e s                         │
 // └───────────────────────────────────────────────────────────┘
 
-// LEFT HAND HOME ROW MODS ├───────────────────────────────────┐
+// LEFT HAND HOME ROW MODS (QWERTY) ├──────────────────────────┐
 
-#define HM_A MT(MOD_LALT, KC_A)
-#define HM_R MT(MOD_LGUI, KC_R)
-#define HM_S MT(MOD_LCTL, KC_S)
-#define HM_T MT(MOD_LSFT, KC_T)
+#define HM_A    MT(MOD_LALT, KC_A)
+#define HM_S    MT(MOD_LGUI, KC_S)
+#define HM_D    MT(MOD_LCTL, KC_D)
+#define HM_F    MT(MOD_LSFT, KC_F)
 
-// RIGHT HAND HOME ROW MODS ├───────────────────────────────────┐
+// RIGHT HAND HOME ROW MODS (QWERTY) ├──────────────────────────┐
 
-#define HM_N MT(MOD_RSFT, KC_N)
-#define HM_E MT(MOD_RCTL, KC_E)
-#define HM_I MT(MOD_RGUI, KC_I)
-#define HM_O MT(MOD_RALT, KC_O)
+#define HM_J    MT(MOD_RSFT, KC_J)
+#define HM_K    MT(MOD_RCTL, KC_K)
+#define HM_L    MT(MOD_RGUI, KC_L)
+#define HM_SCLN MT(MOD_RALT, KC_SCLN)
 
 #define G_SPC KC_SPC
 
@@ -111,23 +113,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
 
    ┌───────────────────────────────────────────────────────────┐
-   │ c o l e m a k - d h                                       │
+   │ q w e r t y                                               │
    └───────────────────────────────────────────────────────────┘
              ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
-             │    Q    │    W    │    F    │    P    │    B    │                    │    J    │    L    │    U    │    Y    │    '    │   
+             │    Q    │    W    │    E    │    R    │    T    │                    │    Y    │    U    │    I    │    O    │    P    │
    ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
-   │ SK LALT │  A/ALT  │  R/WIN  │  S/CTRL │  T/SHFT │    G    │                    │    M    │  N/SHFT │  E/CTRL │  I/WIN  │  O/ALT  │ MO(MSE) │
+   │ SK LALT │  A/ALT  │  S/WIN  │  D/CTRL │  F/SHFT │    G    │                    │    H    │  J/SHFT │  K/CTRL │  L/WIN  │  ;/ALT  │ MO(MSE) │
    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-   │ SK CTRL │    Z    │    X    │    C    │    D    │    V    ││  MUTE  ││PLY/PSE ││    K    │    H    │    ,    │    .    │    /    │ MO(NAV) │
+   │ SK CTRL │    Z    │    X    │    C    │    V    │    B    ││  MUTE  ││PLY/PSE ││    N    │    M    │    ,    │    .    │    /    │ MO(NAV) │
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
                                  │ LT6 ESC │ LT1 SPC │ LT2 TAB │         ││         │ LT4 ENT │ LT3 BSP │ LT6 DEL │  
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
 
-   [_COLEMAK_DH] = LAYOUT_polydactyl(
+   [_QWERTY] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-                 KC_Q,    KC_W,    KC_F,     KC_P,      KC_B,                          KC_J,    KC_L,      KC_U,     KC_Y,    KC_QUOT,
-    KC_LALT,     HM_A,    HM_R,    HM_S,     HM_T,      KC_G,                          KC_M,    HM_N,      HM_E,     HM_I,    HM_O,     MO(_MOUSE),
-    KC_LCTL,     KC_Z,    KC_X,    KC_C,     KC_D,      KC_V,     KC_MUTE,   KC_MPLY,  KC_K,    KC_H,      KC_COMM,  KC_DOT,  KC_SLSH,  MO(_NAV),
+                 KC_Q,    KC_W,    KC_E,     KC_R,      KC_T,                          KC_Y,    KC_U,      KC_I,     KC_O,    KC_P,
+    KC_LALT,     HM_A,    HM_S,    HM_D,     HM_F,      KC_G,                          KC_H,    HM_J,      HM_K,     HM_L,    HM_SCLN,  MO(_MOUSE),
+    KC_LCTL,     KC_Z,    KC_X,    KC_C,     KC_V,      KC_B,     KC_MUTE,   KC_MPLY,  KC_N,    KC_M,      KC_COMM,  KC_DOT,  KC_SLSH,  MO(_NAV),
    TG(_NUM),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_BSPC), LT(_FUN,KC_DEL), TO(_NAV)
  ),
 
@@ -152,7 +154,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                  KC_B,    KC_L,    KC_D,     KC_C,      KC_V,                          KC_J,    KC_Y,      KC_O,     KC_U,    KC_COMM,
     KC_LALT,     MT(MOD_LALT, KC_N), MT(MOD_LGUI, KC_R), MT(MOD_LCTL, KC_T), MT(MOD_LSFT, KC_S), KC_G,                          KC_P,    MT(MOD_RSFT, KC_H), MT(MOD_RCTL, KC_A), MT(MOD_RGUI, KC_E), MT(MOD_RALT, KC_I), MO(_MOUSE),
     KC_LCTL,     KC_X,    KC_Q,    KC_M,     KC_W,      KC_Z,     KC_MUTE,   KC_MPLY,  KC_K,    KC_F,      KC_QUOT,  KC_SCLN, KC_DOT,   MO(_NAV),
-   TO(_COLEMAK_DH),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_BSPC), LT(_FUN,KC_DEL), TO(_NAV)
+   TO(_QWERTY),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_BSPC), LT(_FUN,KC_DEL), TO(_NAV)
  ),
 
  /*
@@ -177,6 +179,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_BSPC,     KC_N,    KC_S,    KC_H,     KC_T,      KC_M,                          KC_Y,    KC_C,      KC_A,     KC_E,    KC_I,     KC_SLSH,
     KC_TAB,      KC_X,    KC_V,    KC_J,     KC_D,      KC_Z,     KC_MUTE,   KC_MPLY,  KC_QUOT, KC_W,      KC_SCLN,  KC_MINS, KC_COMM,  KC_EQL,
    TO(_NUM),   KC_TAB, KC_R,    KC_BSLS,                         KC_ENT,   KC_SPC,    KC_DEL, TO(_NAV)
+ ),
+
+ /*
+   ╺━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
+
+   ┌───────────────────────────────────────────────────────────┐
+   │ b u n y a                                                 │
+   └───────────────────────────────────────────────────────────┘
+             ┌─────────┬─────────┬─────────┬─────────┬─────────┐                    ┌─────────┬─────────┬─────────┬─────────┬─────────┐
+             │    B    │    L    │    M    │    C    │    Z    │                    │    J    │    F    │    O    │    U    │    ,    │
+   ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                    ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐
+   │   BSPC  │    N    │    R    │    T    │    D    │    P    │                    │    Y    │    H    │    A    │    E    │    I    │    -    │
+   ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤╭────────╮╭────────╮├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
+   │   TAB   │    X    │    Q    │    V    │    G    │    W    ││  MUTE  ││PLY/PSE ││    ;    │    K    │    '    │    /    │    .    │    =    │
+   └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
+                                 │   LSFT  │    S    │   BSLS  │         ││         │   ENT   │   SPC   │   RSFT  │
+                                 └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */
+
+   [_BUNYA] = LAYOUT_polydactyl(
+ //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
+               KC_B,    KC_L,    KC_M,     KC_C,      KC_Z,                          KC_J,    KC_F,      KC_O,     KC_U,    KC_COMM,
+    KC_BSPC,   KC_N,    KC_R,    KC_T,     KC_D,      KC_P,                          KC_Y,    KC_H,      KC_A,     KC_E,    KC_I,     KC_MINS,
+    KC_TAB,    KC_X,    KC_Q,    KC_V,     KC_G,      KC_W,     KC_MUTE,   KC_MPLY,  KC_SCLN, KC_K,      KC_QUOT,  KC_SLSH, KC_DOT,   KC_EQL,
+    TO(_NUM),  KC_LSFT, KC_S,    KC_BSLS,                       KC_ENT,    KC_SPC,   KC_RSFT, TO(_NAV)
  ),
 
 /*
@@ -317,7 +343,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
               RM_TOGG,  RM_NEXT,  RM_PREV,  RM_FLGN,  RM_FLGP,                       KC_CAPS,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
     KC_ESC,   RM_ON,    RM_TOGG,   AU_TOGG,  CK_TOGG,  XP_SND,                       XXXXXXX,  RM_VALD,  RM_VALU,  RM_SPDD,  RM_SPDU,  XXXXXXX,
-    TO(_COLEMAK_DH), TO(_NAV), TO(_MOUSE), TO(_NUM),  TO(_SYM), TO(_GALLIUM),       _______,   _______, TO(_NIGHT), XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+    TO(_QWERTY), TO(_NAV), TO(_MOUSE), TO(_NUM),  TO(_SYM), TO(_GALLIUM),       _______,   _______, TO(_NIGHT), TO(_BUNYA),  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
                                   XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX,   XXXXXXX,  KC_SPC,   KC_BSPC,  KC_DEL
  ),
 
@@ -341,7 +367,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
               KC_2,     KC_Q,     KC_X,     KC_E,     KC_R,                          KC_ESC,   KC_Y,     KC_U,     KC_I,     KC_O,
    KC_B ,      KC_LSFT,  KC_A,     KC_W,     KC_D,     KC_F,                          KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,
-   KC_4,   KC_1,     KC_Z,     KC_S,     KC_C,     KC_G,     TO(_COLEMAK_DH),   _______,  KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_U,     XXXXXXX,
+   KC_4,   KC_1,     KC_Z,     KC_S,     KC_C,     KC_G,     TO(_QWERTY),   _______,  KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_U,     XXXXXXX,
                                   XXXXXXX,  KC_RCTL,  G_SPC,   KC_V,       KC_TAB,   KC_T,    KC_Y, TO(0)
  ),
 
@@ -543,14 +569,17 @@ int layerstate = 0;
 
 layer_state_t layer_state_set_kb(layer_state_t state) {
       switch (get_highest_layer(state | default_layer_state)) {
-            case _COLEMAK_DH:
-                strcpy ( layer_state_str, "COLEMAK-DH");
+            case _QWERTY:
+                strcpy ( layer_state_str, "QWERTY");
                 break;
             case _GALLIUM:
                 strcpy ( layer_state_str, "GALLIUM");
                 break;
             case _NIGHT:
                 strcpy ( layer_state_str, "NIGHT");
+                break;
+            case _BUNYA:
+                strcpy ( layer_state_str, "BUNYA");
                 break;
             case _NAV:
                 strcpy ( layer_state_str, "NAVIGATION");
@@ -758,9 +787,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // ┌───────────────────────────────────────────────────────────┐
 // │ l a y e r                                                 │
 // └───────────────────────────────────────────────────────────┘
-        case COLEMAK:
+        case QWERTY:
             if (record->event.pressed) {
-                set_single_persistent_default_layer(_COLEMAK_DH);
+                set_single_persistent_default_layer(_QWERTY);
             }
             return false;
 
@@ -840,14 +869,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [_COLEMAK_DH] = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_LEFT, KC_RIGHT) },  // Volume / Arrow keys
-    [_GALLIUM]    = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_LEFT, KC_RIGHT) },  // Volume / Arrow keys
-    [_NIGHT]      = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_LEFT, KC_RIGHT) },  // Volume / Arrow keys
-    [_NAV]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
-    [_MOUSE]      = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(MS_WHLU, MS_WHLD) },   // Volume / Mouse wheel
-    [_NUM]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
-    [_SYM]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
-    [_FUN]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MPRV, KC_MNXT) },   // Volume / Media prev/next
+    [_QWERTY]     = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW( KC_RIGHT,KC_LEFT) },  // Volume / Arrow keys
+    [_GALLIUM]    = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_RIGHT, KC_LEFT) },  // Volume / Arrow keys
+    [_NIGHT]      = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_RIGHT, KC_LEFT) },  // Volume / Arrow keys
+    [_BUNYA]      = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_RIGHT, KC_LEFT) },  // Volume / Arrow keys
+    [_NAV]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MNXT, KC_MPRV ) },   // Volume / Media prev/next
+    [_MOUSE]      = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW( MS_WHLD, MS_WHLU) },   // Volume / Mouse wheel
+    [_NUM]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MNXT,KC_MPRV) },   // Volume / Media prev/next
+    [_SYM]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MNXT,KC_MPRV) },   // Volume / Media prev/next
+    [_FUN]        = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_MNXT,KC_MPRV) },   // Volume / Media prev/next
     [_MEDIA]      = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(RM_VALU, RM_VALD) },   // Volume / Media prev/next
     [_GAMING]     = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_LEFT, KC_RIGHT) },  // Volume / Arrow keys
 };
@@ -880,7 +910,7 @@ const uint16_t PROGMEM combo_lparen[] = {KC_R, KC_S, COMBO_END};          // C +
 const uint16_t PROGMEM combo_rparen[] = {KC_S, KC_T, COMBO_END};          // D + C (reversed)
 const uint16_t PROGMEM combo_lbracket[] = {KC_W, KC_F, COMBO_END};        // P + B
 const uint16_t PROGMEM combo_rbracket[] = {KC_F, KC_B, COMBO_END};        // J + L
-const uint16_t PROGMEM combo_esc[] = {HM_E, HM_I, COMBO_END};           // W + F
+const uint16_t PROGMEM combo_esc[] = {HM_K, HM_L, COMBO_END};           // K + L (right home row)
 const uint16_t PROGMEM combo_to_base[] = {36, 39, COMBO_END}; // SPC + BSPC
 const uint16_t PROGMEM combo_to_game[] = {TG(_NUM), TO(_NAV), COMBO_END}; // Outer NUM + Outer NAV
 const uint16_t PROGMEM combo_base2[] = {G_SPC, KC_T, COMBO_END};
@@ -891,9 +921,9 @@ combo_t key_combos[] = {
   [COMBO_RPAREN]       = COMBO(combo_rparen, KC_RPRN),
   [COMBO_LBRACKET]     = COMBO(combo_lbracket, KC_LBRC),
   [COMBO_RBRACKET]     = COMBO(combo_rbracket, KC_RBRC),
-  [COMBO_TO_BASE]      = COMBO(combo_to_base, TO(_COLEMAK_DH)),
+  [COMBO_TO_BASE]      = COMBO(combo_to_base, TO(_QWERTY)),
   [COMBO_TO_GAME]      = COMBO(combo_to_game, TO(_GAMING)),
-  [COMBO_BASE2]        = COMBO(combo_base2, TO(_COLEMAK_DH)),
+  [COMBO_BASE2]        = COMBO(combo_base2, TO(_QWERTY)),
   [COMBO_ESC]          = COMBO(combo_esc, KC_ESC),
 };
 

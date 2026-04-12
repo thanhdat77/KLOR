@@ -44,6 +44,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define USE_SERIAL
 #define SERIAL_USE_MULTI_TRANSACTION
 #define SPLIT_USB_DETECT
+#define USB_SUSPEND_WAKEUP_DELAY 200
 
 //Half Duplex communication
 #define SERIAL_USART_TX_PIN GP1     // USART TX pin
