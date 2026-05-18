@@ -88,7 +88,7 @@ enum custom_keycodes {
 #define HM_L    MT(MOD_RGUI, KC_L)
 #define HM_SCLN MT(MOD_RALT, KC_SCLN)
 
-#define G_SPC KC_SPC
+#define G_SPC KC_BSPC
 
 // ┌───────────────────────────────────────────────────────────┐
 // │ d e f i n e   s o u n d s                                 │
@@ -130,7 +130,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                  KC_Q,    KC_W,    KC_E,     KC_R,      KC_T,                          KC_Y,    KC_U,      KC_I,     KC_O,    KC_P,
     KC_LALT,     HM_A,    HM_S,    HM_D,     HM_F,      KC_G,                          KC_H,    HM_J,      HM_K,     HM_L,    HM_SCLN,  MO(_MOUSE),
     KC_LCTL,     KC_Z,    KC_X,    KC_C,     KC_V,      KC_B,     KC_MUTE,   KC_MPLY,  KC_N,    KC_M,      KC_COMM,  KC_DOT,  KC_SLSH,  MO(_NAV),
-   TG(_NUM),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_BSPC), LT(_FUN,KC_DEL), TO(_NAV)
+   TG(_NUM),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_BSPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_SPC), LT(_FUN,KC_DEL), TO(_NAV)
  ),
 
  /*
@@ -154,7 +154,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                  KC_B,    KC_L,    KC_D,     KC_C,      KC_V,                          KC_J,    KC_Y,      KC_O,     KC_U,    KC_COMM,
     KC_LALT,     MT(MOD_LALT, KC_N), MT(MOD_LGUI, KC_R), MT(MOD_LCTL, KC_T), MT(MOD_LSFT, KC_S), KC_G,                          KC_P,    MT(MOD_RSFT, KC_H), MT(MOD_RCTL, KC_A), MT(MOD_RGUI, KC_E), MT(MOD_RALT, KC_I), MO(_MOUSE),
     KC_LCTL,     KC_X,    KC_Q,    KC_M,     KC_W,      KC_Z,     KC_MUTE,   KC_MPLY,  KC_K,    KC_F,      KC_QUOT,  KC_SCLN, KC_DOT,   MO(_NAV),
-   TO(_QWERTY),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_BSPC), LT(_FUN,KC_DEL), TO(_NAV)
+   TO(_QWERTY),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_BSPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_SPC), LT(_FUN,KC_DEL), TO(_NAV)
  ),
 
  /*
@@ -176,9 +176,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    [_NIGHT] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
                  KC_B,    KC_F,    KC_L,     KC_K,      KC_Q,                          KC_P,    KC_G,      KC_O,     KC_U,    KC_DOT,
-    KC_BSPC,     KC_N,    KC_S,    KC_H,     KC_T,      KC_M,                          KC_Y,    KC_C,      KC_A,     KC_E,    KC_I,     KC_SLSH,
+    KC_SPC,     KC_N,    KC_S,    KC_H,     KC_T,      KC_M,                          KC_Y,    KC_C,      KC_A,     KC_E,    KC_I,     KC_SLSH,
     KC_TAB,      KC_X,    KC_V,    KC_J,     KC_D,      KC_Z,     KC_MUTE,   KC_MPLY,  KC_QUOT, KC_W,      KC_SCLN,  KC_MINS, KC_COMM,  KC_EQL,
-   TO(_NUM),   KC_TAB, KC_R,    KC_BSLS,                         KC_ENT,   KC_SPC,    KC_DEL, TO(_NAV)
+   TO(_NUM),   KC_TAB, KC_R,    KC_BSLS,                         KC_ENT,   KC_BSPC,    KC_DEL, TO(_NAV)
  ),
 
  /*
@@ -200,9 +200,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    [_BUNYA] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
                KC_B,    KC_L,    KC_M,     KC_C,      KC_Z,                          KC_J,    KC_F,      KC_O,     KC_U,    KC_COMM,
-    KC_BSPC,   KC_N,    KC_R,    KC_T,     KC_D,      KC_P,                          KC_Y,    KC_H,      KC_A,     KC_E,    KC_I,     KC_MINS,
+    KC_SPC,   KC_N,    KC_R,    KC_T,     KC_D,      KC_P,                          KC_Y,    KC_H,      KC_A,     KC_E,    KC_I,     KC_MINS,
     KC_TAB,    KC_X,    KC_Q,    KC_V,     KC_G,      KC_W,     KC_MUTE,   KC_MPLY,  KC_SCLN, KC_K,      KC_QUOT,  KC_SLSH, KC_DOT,   KC_EQL,
-    TO(_NUM),  KC_LSFT, KC_S,    KC_BSLS,                       KC_ENT,    KC_SPC,   KC_RSFT, TO(_NAV)
+    TO(_NUM),  KC_LSFT, KC_S,    KC_BSLS,                       KC_ENT,    KC_BSPC,   KC_RSFT, TO(_NAV)
  ),
 
 /*
@@ -223,7 +223,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
    [_NAV] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
-              XXXXXXX,  KC_BSPC, LCTL(KC_C), LCTL(KC_V), KC_ENT,                       LALT(KC_Z), LCTL(KC_C), LCTL(KC_V), LCTL(KC_A), LCTL(KC_A),
+              XXXXXXX,  KC_SPC, LCTL(KC_C), LCTL(KC_V), KC_ENT,                       LALT(KC_Z), LCTL(KC_C), LCTL(KC_V), LCTL(KC_A), LCTL(KC_A),
     XXXXXXX,  KC_LALT,  KC_LGUI,    KC_LCTL,    KC_LSFT,  XXXXXXX,                      LCTL(KC_Z), KC_DOWN,    KC_UP,      KC_RGHT,    KC_RGHT,    MO(_MOUSE),
     XXXXXXX,  XXXXXXX,  XXXXXXX,    XXXXXXX,    XXXXXXX,  XXXXXXX,  _______,  _______,  KC_HOME,    KC_LEFT,    KC_PGDN,    KC_PGUP,    KC_END,     XXXXXXX,
                                     TO(_GAMING),    XXXXXXX,  TO(0),    XXXXXXX,  XXXXXXX,  LCTL(KC_V), LCTL(KC_C), KC_DEL
@@ -247,7 +247,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    [_MOUSE] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
               XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,                       LALT(KC_F4), MS_WHLD,  MS_WHLU,   LCTL(KC_C),  LCTL(KC_V),
-    XXXXXXX,  KC_LALT,  KC_LGUI,  KC_RCTL,  KC_LSFT,  KC_SPC,                           MS_WHLL,  MS_DOWN,  MS_UP,  MS_RGHT,  MS_WHLR,  XXXXXXX,
+    XXXXXXX,  KC_LALT,  KC_LGUI,  KC_RCTL,  KC_LSFT,  KC_BSPC,                           MS_WHLL,  MS_DOWN,  MS_UP,  MS_RGHT,  MS_WHLR,  XXXXXXX,
     XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  _______,   _______,  XXXXXXX,     MS_LEFT, MS_BTN4,  MS_BTN5,   XXXXXXX,  XXXXXXX,
                                   XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX,   XXXXXXX,  MS_BTN1,     MS_BTN2,  MS_BTN3
  ),
@@ -320,7 +320,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
               KC_F12,   KC_F7,    KC_F8,    KC_F9,    KC_PSCR,                       XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
     XXXXXXX,  KC_F11,   KC_F4,    KC_F5,    KC_F6,    KC_SCRL,                       XXXXXXX,  KC_LSFT,  KC_LCTL,  KC_LALT,  KC_LGUI,  XXXXXXX,
     XXXXXXX,  KC_F10,   KC_F1,    KC_F2,    KC_F3,    KC_PAUS,  _______,   _______,  XXXXXXX,  XXXXXXX,  XXXXXXX,  KC_RALT,  XXXXXXX,  XXXXXXX,
-                                  XXXXXXX,  KC_TAB,   KC_SPC,   KC_APP,    XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX
+                                  XXXXXXX,  KC_TAB,   KC_BSPC,   KC_APP,    XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX
  ),
 
  /*
@@ -344,7 +344,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
               RM_TOGG,  RM_NEXT,  RM_PREV,  RM_FLGN,  RM_FLGP,                       KC_CAPS,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
     KC_ESC,   RM_ON,    RM_TOGG,   AU_TOGG,  CK_TOGG,  XP_SND,                       XXXXXXX,  RM_VALD,  RM_VALU,  RM_SPDD,  RM_SPDU,  XXXXXXX,
     TO(_QWERTY), TO(_NAV), TO(_MOUSE), TO(_NUM),  TO(_SYM), TO(_GALLIUM),       _______,   _______, TO(_NIGHT), TO(_BUNYA),  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
-                                  XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX,   XXXXXXX,  KC_SPC,   KC_BSPC,  KC_DEL
+                                  XXXXXXX,  XXXXXXX,  TO(0),    XXXXXXX,   XXXXXXX,  KC_BSPC,   KC_SPC,  KC_DEL
  ),
 
  /*
