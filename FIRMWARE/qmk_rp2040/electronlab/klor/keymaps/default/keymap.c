@@ -36,7 +36,8 @@
 // └───────────────────────────────────────────────────────────┘ 
 
 enum klor_layers {
-    _QWERTY,      // Base QWERTY layer
+    _COLEMAK_DH,  // Base Colemak-DH layer
+    _QWERTY,      // QWERTY layer
     _GALLIUM,     // Gallium layer
     _NIGHT,       // Night layer
     _BUNYA,       // Bunya layer
@@ -54,7 +55,8 @@ enum klor_layers {
 // └───────────────────────────────────────────────────────────┘
 
 enum custom_keycodes {
-    QWERTY = SAFE_RANGE,
+    COLEMAK_DH = SAFE_RANGE,
+    QWERTY,
     GALLIUM,
     NIGHT,
     BUNYA,
@@ -88,7 +90,10 @@ enum custom_keycodes {
 #define HM_L    MT(MOD_RGUI, KC_L)
 #define HM_SCLN MT(MOD_RALT, KC_SCLN)
 
-#define G_SPC KC_BSPC
+#define G_SPC KC_SPC
+
+// MAKE_H macro (types "qmk compile ..." string) — set to 1 to enable
+#define MAKE_H_ENABLED 0
 
 // ┌───────────────────────────────────────────────────────────┐
 // │ d e f i n e   s o u n d s                                 │
@@ -124,6 +129,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    └─────────┴─────────┴─────────┼─────────┼─────────┼─────────┼╰────────╯╰────────╯┼─────────┼─────────┼─────────┼─────────┴─────────┴─────────┘
                                  │ LT6 ESC │ LT1 SPC │ LT2 TAB │         ││         │ LT4 ENT │ LT3 BSP │ LT6 DEL │  
                                  └─────────┴─────────┴─────────┴─────────┘└─────────┴─────────┴─────────┴─────────┘ */ 
+
+   [_COLEMAK_DH] = LAYOUT_polydactyl(
+ //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
+                 KC_Q,    KC_W,    KC_F,     KC_P,      KC_B,                          KC_J,    KC_L,      KC_U,     KC_Y,    KC_QUOT,
+    KC_LALT,     MT(MOD_LALT, KC_A), MT(MOD_LGUI, KC_R), MT(MOD_LCTL, KC_S), MT(MOD_LSFT, KC_T), KC_G,        KC_M,    MT(MOD_RSFT, KC_N), MT(MOD_RCTL, KC_E), MT(MOD_RGUI, KC_I), MT(MOD_RALT, KC_O), MO(_MOUSE),
+    KC_LCTL,     KC_Z,    KC_X,    KC_C,     KC_D,      KC_V,     KC_MUTE,   KC_MPLY,  KC_K,    KC_H,      KC_COMM,  KC_DOT,  KC_SLSH,  MO(_NAV),
+   TG(_NUM),   LT(_MEDIA,KC_ESC), LT(_NAV,KC_BSPC), LT(_MOUSE,KC_TAB),                   LT(_SYM,KC_ENT), LT(_NUM,KC_SPC), LT(_FUN,KC_DEL), TO(_NAV)
+ ),
 
    [_QWERTY] = LAYOUT_polydactyl(
  //╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷╷         ╷         ╷         ╷         ╷         ╷         ╷         ╷
@@ -569,6 +582,9 @@ int layerstate = 0;
 
 layer_state_t layer_state_set_kb(layer_state_t state) {
       switch (get_highest_layer(state | default_layer_state)) {
+            case _COLEMAK_DH:
+                strcpy ( layer_state_str, "COLEMAK");
+                break;
             case _QWERTY:
                 strcpy ( layer_state_str, "QWERTY");
                 break;
@@ -787,6 +803,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // ┌───────────────────────────────────────────────────────────┐
 // │ l a y e r                                                 │
 // └───────────────────────────────────────────────────────────┘
+        case COLEMAK_DH:
+            if (record->event.pressed) {
+                set_single_persistent_default_layer(_COLEMAK_DH);
+            }
+            return false;
+
         case QWERTY:
             if (record->event.pressed) {
                 set_single_persistent_default_layer(_QWERTY);
@@ -798,14 +820,16 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // └───────────────────────────────────────────────────────────┘
 
         case MAKE_H:
+          #if MAKE_H_ENABLED
           if (record->event.pressed) {
             #ifdef KEYBOARD_klor_kb2040
               SEND_STRING ("qmk compile -kb klor/2040 -km default");
-            #else 
+            #else
               SEND_STRING ("qmk compile -kb klor -km default");
             #endif
-            tap_code(KC_ENTER); 
-          } 
+            tap_code(KC_ENTER);
+          }
+          #endif // MAKE_H_ENABLED
           break;
 
 // ┌───────────────────────────────────────────────────────────┐
@@ -869,6 +893,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
+    [_COLEMAK_DH] = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW( KC_RIGHT,KC_LEFT) },  // Volume / Arrow keys
     [_QWERTY]     = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW( KC_RIGHT,KC_LEFT) },  // Volume / Arrow keys
     [_GALLIUM]    = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_RIGHT, KC_LEFT) },  // Volume / Arrow keys
     [_NIGHT]      = { ENCODER_CCW_CW(KC_VOLU, KC_VOLD),  ENCODER_CCW_CW(KC_RIGHT, KC_LEFT) },  // Volume / Arrow keys
@@ -921,7 +946,7 @@ combo_t key_combos[] = {
   [COMBO_RPAREN]       = COMBO(combo_rparen, KC_RPRN),
   [COMBO_LBRACKET]     = COMBO(combo_lbracket, KC_LBRC),
   [COMBO_RBRACKET]     = COMBO(combo_rbracket, KC_RBRC),
-  [COMBO_TO_BASE]      = COMBO(combo_to_base, TO(_QWERTY)),
+  [COMBO_TO_BASE]      = COMBO(combo_to_base, TO(_COLEMAK_DH)),
   [COMBO_TO_GAME]      = COMBO(combo_to_game, TO(_GAMING)),
   [COMBO_BASE2]        = COMBO(combo_base2, TO(_QWERTY)),
   [COMBO_ESC]          = COMBO(combo_esc, KC_ESC),
