@@ -20,7 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // ┌─────────────────────────────────────────────────┐
 // │ p i n   c o n f i g                             │
-// └─────────────────────────────────────────────────┘ 
+// └─────────────────────────────────────────────────┘
 
 #define I2C1_SCL_PIN GP3
 #define I2C1_SDA_PIN GP2

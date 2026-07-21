@@ -4,6 +4,8 @@ ENCODER_ENABLE = yes
 ENCODER_MAP_ENABLE = yes
 EXTRAKEY_ENABLE = yes
 MOUSEKEY_ENABLE = yes
+# Dedicated USB endpoint for mouse — avoids conflict with Bluetooth mouse on host
+MOUSE_SHARED_EP = no
 AUDIO_ENABLE = yes
 MUSIC_ENABLE = yes
 
