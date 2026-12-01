@@ -45,6 +45,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SERIAL_USE_MULTI_TRANSACTION
 #define SPLIT_USB_DETECT
 #define USB_SUSPEND_WAKEUP_DELAY 200
+#define NO_USB_STARTUP_CHECK
 
 //Half Duplex communication
 #define SERIAL_USART_TX_PIN GP1     // USART TX pin
@@ -156,3 +157,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #    define POINTING_DEVICE_AUTO_MOUSE_ENABLE
 #    define AUTO_MOUSE_DELAY 300
 #endif
+
+
+// ┌─────────────────────────────────────────────────┐
+// │ m o u s e   k e y s                             │
+// └─────────────────────────────────────────────────┘
+
+// TIME_TO_MAX đếm bằng tick, không phải ms: 20 tick * INTERVAL 20ms = 400ms
+#define MOUSEKEY_TIME_TO_MAX 20

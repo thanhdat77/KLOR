@@ -191,7 +191,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                  KC_B,    KC_F,    KC_L,     KC_K,      KC_Q,                          KC_P,    KC_G,      KC_O,     KC_U,    KC_DOT,
     KC_SPC,     KC_N,    KC_S,    KC_H,     KC_T,      KC_M,                          KC_Y,    KC_C,      KC_A,     KC_E,    KC_I,     KC_SLSH,
     KC_TAB,      KC_X,    KC_V,    KC_J,     KC_D,      KC_Z,     KC_MUTE,   KC_MPLY,  KC_QUOT, KC_W,      KC_SCLN,  KC_MINS, KC_COMM,  KC_EQL,
-   TO(_NUM),   KC_TAB, KC_R,    KC_BSLS,                         KC_ENT,   KC_BSPC,    KC_DEL, TO(_NAV)
+   TO(_NUM),   KC_TAB, KC_R,    KC_BSLS,                         KC_ENT,   KC_SPC,    KC_DEL, TO(_NAV)
  ),
 
  /*
@@ -215,7 +215,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                KC_B,    KC_L,    KC_M,     KC_C,      KC_Z,                          KC_J,    KC_F,      KC_O,     KC_U,    KC_COMM,
     KC_SPC,   KC_N,    KC_R,    KC_T,     KC_D,      KC_P,                          KC_Y,    KC_H,      KC_A,     KC_E,    KC_I,     KC_MINS,
     KC_TAB,    KC_X,    KC_Q,    KC_V,     KC_G,      KC_W,     KC_MUTE,   KC_MPLY,  KC_SCLN, KC_K,      KC_QUOT,  KC_SLSH, KC_DOT,   KC_EQL,
-    TO(_NUM),  KC_LSFT, KC_S,    KC_BSLS,                       KC_ENT,    KC_BSPC,   KC_RSFT, TO(_NAV)
+    TO(_NUM),  KC_LSFT, KC_S,    KC_BSLS,                       KC_ENT,    KC_SPC,   KC_RSFT, TO(_NAV)
  ),
 
 /*
